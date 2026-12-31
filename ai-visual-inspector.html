@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Visual Inspector | Aditya Prasad Das</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #070d19;
+    color: #e8eef8;
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 24px 80px;
+}
+
+a { color: #60a5fa; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+h1 {
+    font-size: clamp(38px, 6vw, 68px);
+    line-height: 1.1;
+    margin: 25px 0;
+}
+
+h2 { margin-top: 48px; }
+
+.subtitle { color: #94a3b8; font-size: 18px; }
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin: 35px 0;
+}
+
+.metric {
+    background: #101b2e;
+    border: 1px solid #263e60;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.metric strong {
+    display: block;
+    font-size: 32px;
+    color: #60a5fa;
+}
+
+.panel {
+    background: #101b2e;
+    border: 1px solid #263e60;
+    border-radius: 12px;
+    padding: 22px;
+    margin: 20px 0;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 360px;
+}
+
+td, th {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #263e60;
+}
+
+th { color: #60a5fa; }
+
+img {
+    width: 100%;
+    border-radius: 8px;
+    display: block;
+}
+
+.figures {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+}
+
+figure { margin: 0; }
+
+figcaption {
+    padding: 12px 0;
+    color: #94a3b8;
+}
+
+.button {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 8px;
+    margin: 8px 0;
+}
+
+.flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.flow span {
+    background: #172a46;
+    padding: 12px 18px;
+    border-radius: 8px;
+    border: 1px solid #31517d;
+}
+
+.note { color: #94a3b8; font-size: 14px; }
+</style>
+
+</head>
+<body>
+<main>
+
+<a href="index.html#work">← Back to portfolio</a>
+
+<p class="subtitle">
+Computer Vision / Deep Learning / Explainable AI
+</p>
+
+<h1>AI Visual Inspector</h1>
+
+<p class="subtitle">
+Industrial defect detection using transfer learning,
+explainable artificial intelligence and REST API engineering.
+</p>
+
+<a class="button"
+href="https://github.com/adityaprasaddas369-lab/ai-visual-inspector">
+View GitHub Repository
+</a>
+
+<div class="metrics">
+
+<div class="metric">
+<strong>92.82%</strong>
+Test accuracy
+</div>
+
+<div class="metric">
+<strong>95.73%</strong>
+Defect recall
+</div>
+
+<div class="metric">
+<strong>0.9783</strong>
+ROC-AUC
+</div>
+
+<div class="metric">
+<strong>7/7</strong>
+Automated tests
+</div>
+
+</div>
+
+<p class="note">
+Evaluation on 195 held-out images from a single dataset.
+</p>
+
+<h2>Project Overview</h2>
+
+<p>
+AI Visual Inspector is a research prototype for classifying
+industrial casting components as acceptable or defective.
+It combines a custom convolutional neural network baseline,
+ResNet18 transfer learning, model evaluation, Grad-CAM
+explainability, an interactive Streamlit dashboard
+and a FastAPI backend.
+</p>
+
+<h2>System Architecture</h2>
+
+<div class="panel flow">
+<span>Image dataset</span> →
+<span>Data preparation</span> →
+<span>CNN and ResNet18</span> →
+<span>Evaluation</span> →
+<span>Dashboard and API</span>
+</div>
+
+<h2>Model Performance</h2>
+
+<div class="panel">
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>CNN</th>
+<th>ResNet18</th>
+</tr>
+</thead>
+
+<tbody>
+<tr><td>Accuracy</td><td>82.05%</td><td>92.82%</td></tr>
+<tr><td>Macro F1</td><td>81.90%</td><td>92.45%</td></tr>
+<tr><td>Defect recall</td><td>76.07%</td><td>95.73%</td></tr>
+<tr><td>ROC-AUC</td><td>0.9282</td><td>0.9783</td></tr>
+<tr><td>Missed defects</td><td>28</td><td>5</td></tr>
+<tr><td>False alarms</td><td>7</td><td>9</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>
+ResNet18 reduced missed defects by 82.14% compared with
+the custom CNN baseline on the held-out test set.
+</p>
+
+<figure class="panel">
+<img src="inspector-roc.png"
+alt="ROC curve comparison for CNN and ResNet18">
+<figcaption>ROC-AUC model comparison.</figcaption>
+</figure>
+
+<h2>Confusion Matrices</h2>
+
+<div class="figures">
+
+<figure class="panel">
+<img src="inspector-cnn.png" alt="CNN confusion matrix">
+<figcaption>Custom CNN</figcaption>
+</figure>
+
+<figure class="panel">
+<img src="inspector-resnet.png" alt="ResNet18 confusion matrix">
+<figcaption>ResNet18</figcaption>
+</figure>
+
+</div>
+
+<h2>Engineering Implementation</h2>
+
+<div class="panel">
+<ul>
+<li>1,300 unique images with exact duplicate checking.</li>
+<li>Reproducible 70/15/15 stratified dataset splitting.</li>
+<li>Frozen ResNet18 backbone with 1,026 trainable head parameters.</li>
+<li>Grad-CAM explanations for correct and incorrect predictions.</li>
+<li>Streamlit image inspection dashboard.</li>
+<li>FastAPI prediction and health endpoints.</li>
+<li>Input validation and seven automated API tests.</li>
+<li>CPU-based training and inference.</li>
+</ul>
+</div>
+
+<h2>Dataset Attribution</h2>
+
+<p>
+Casting Product Image Data for Quality Inspection,
+by Ravirajsinh Dabhi.
+<a href="https://www.kaggle.com/datasets/ravirajsinh45/real-life-industrial-dataset-of-casting-product">
+Original Kaggle dataset
+</a>.
+Dataset licence:
+<a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">
+CC BY-NC-ND 4.0
+</a>.
+</p>
+
+<h2>Limitations and Future Work</h2>
+
+<ul>
+<li>Single-dataset evaluation without external industrial validation.</li>
+<li>Model confidence scores are not calibrated.</li>
+<li>Grad-CAM is not verified defect localisation.</li>
+<li>Near-duplicate and component-level leakage require further investigation.</li>
+<li>Docker and cloud deployment remain planned.</li>
+</ul>
+
+<p class="note">
+Educational research prototype, not a certified industrial
+quality-control system.
+</p>
+
+<a class="button"
+href="https://github.com/adityaprasaddas369-lab/ai-visual-inspector">
+Explore Source Code
+</a>
+
+<footer>
+<p class="note">Developed by Aditya Prasad Das</p>
+</footer>
+
+</main>
+</body>
+</html>
